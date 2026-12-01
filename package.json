@@ -1,0 +1,21 @@
+{
+  "name": "aq-rehearsal-monorepo",
+  "private": true,
+  "description": "A public stand-in with the shape of a Yarn 1 workspaces monorepo: two NestJS apps, a Vite app, MySQL 8.4 and an S3 bucket (MinIO) in Docker Compose. AQ's journey check rehearses such a project on a cloud machine. No proprietary content.",
+  "license": "MIT",
+  "packageManager": "yarn@1.22.22",
+  "workspaces": [
+    "apps/*"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "aq:setup": "bash scripts/setup.sh",
+    "aq:update-s3": "bash scripts/update-s3.sh",
+    "db:migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "mysql2": "3.11.5"
+  }
+}
